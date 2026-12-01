@@ -140,3 +140,21 @@ img {
 
 
 
+
+.bf-section {background:#f7f4ef;padding:clamp(2rem,6vw,6rem) 0;color:#28241f}
+.bf-cover {display:grid;grid-template-columns:1fr 1fr;background:#ebe6de;align-items:stretch}
+.bf-copy {padding:clamp(1.5rem,4vw,4.7rem);align-self:center}
+.bf-kicker {font:600 .72rem/1.5 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#685146}
+.bf-copy h1,.bf-copy h2 {font:500 clamp(3.2rem,6.6vw,7.2rem)/1 Montserrat,sans-serif;letter-spacing:-.08em;margin:1.2rem 0;color:#34251e}
+.bf-intro {font-size:clamp(1.3rem,2.4vw,2.1rem);line-height:1.22;letter-spacing:-.035em;margin-bottom:1rem}
+.bf-copy>p:not(.bf-kicker):not(.bf-intro),.bf-syllabus li>p:last-child {line-height:1.7;color:#504b44;max-width:48ch}
+.bf-cover-photo {width:100%;height:100%;min-height:320px;object-fit:cover;object-position:48% 50%}
+.bf-offer {display:flex;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap;margin:2rem 0 1.1rem}
+.bf-offer strong {font-size:1.65rem;white-space:nowrap}.bf-offer span {font-size:.84rem}
+.bf-action {background:#4f322d;color:white;display:inline-flex;align-items:center;justify-content:center;gap:1rem;padding:.95rem 1.3rem;font-weight:600;transition:background .2s}.bf-action:hover {background:#31201d}
+.bf-syllabus {padding-top:clamp(3rem,6vw,5.5rem)}.bf-syllabus h2 {font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.06em;line-height:1.15}
+.bf-syllabus ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin:2rem 0}
+.bf-syllabus li img {width:100%;height:clamp(180px,23vw,300px);object-fit:cover;object-position:center 40%;margin-bottom:1rem}
+.bf-syllabus h3 {font-size:1.35rem;line-height:1.28;margin:.55rem 0}
+@media (max-width:720px){.bf-cover,.bf-syllabus ol{grid-template-columns:1fr}.bf-cover-photo{min-height:0;max-height:300px;aspect-ratio:1.6}.bf-syllabus li img{height:240px}}
+@media (prefers-reduced-motion:no-preference){main h1,.bf-copy h2{animation:bf-rise .65s ease-out both}@keyframes bf-rise{from{transform:translateY(.4em);opacity:.2}to{transform:none;opacity:1}}}

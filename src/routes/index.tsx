@@ -1,3 +1,4 @@
+import { BodyFrame } from "@/components/BodyFrame";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Calendar, Sparkles, Flame, Sunrise, Crown } from "lucide-react";
@@ -10,9 +11,6 @@ import consultationImg from "@/assets/alex-3.jpg";
 import courseBeginner from "@/assets/alex-2.jpg";
 import courseBack from "@/assets/alex-7.jpg";
 import courseAntistress from "@/assets/alex-5.jpg";
-import programBase from "@/assets/alex-6.jpg";
-import programRecovery from "@/assets/alex-8.jpg";
-import programFull from "@/assets/alex-9.jpg";
 import galleryNew1 from "@/assets/gallery-new-1.jpg";
 import galleryNew2 from "@/assets/gallery-new-2.jpg";
 import galleryNew3 from "@/assets/gallery-new-3.jpg";
@@ -36,15 +34,9 @@ const COURSE_IMAGES: Record<string, string> = {
   "anti-stress": courseAntistress,
 };
 
-const PROGRAM_IMAGES: Record<string, string> = {
-  "vip-architect": programBase,
-  "body-frame": programRecovery,
-  "spine-reset": programFull,
-};
 import {
   COURSES,
   DIRECTIONS,
-  PROGRAMS,
   TESTIMONIALS,
   TRUST,
   SCHEDULE,
@@ -76,7 +68,7 @@ function Home() {
   return (
     <>
       <Hero />
-      <Programs />
+      <BodyFrame />
       <VideoReels />
       <Story />
       <FreeFirstBanner />
@@ -224,8 +216,8 @@ function Hero() {
             </p>
 
             <div className="flex flex-col gap-3">
-              <a href="#quiz" className="btn-primary w-full">
-                Пройти биомеханическую диагностику <ArrowRight size={14} />
+              <a href="#body-frame" className="btn-primary w-full">
+                Посмотреть курс Body Frame <ArrowRight size={14} />
               </a>
               <Link to="/consultations" className="btn-outline w-full text-left py-4 px-6 flex flex-col items-start justify-center leading-tight">
                 <span>Пройти вводную консультацию<br />3 000 ₽</span>
@@ -452,81 +444,6 @@ function Courses() {
               </Link>
             </Reveal>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Programs() {
-  return (
-    <section className="py-14 md:py-20">
-      <div className="container-x">
-        <div className="max-w-2xl mb-16">
-          <p className="eyebrow mb-4">Тарифы и курсы</p>
-          <h2 className="h-section">Выбери свой формат</h2>
-          <p className="mt-5 text-lg text-muted-foreground">
-            От быстрого онлайн-урока до личного наставничества — три уровня погружения в работу с телом.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {PROGRAMS.map((p, i) => {
-            const dark = !!p.flagship || !!p.vip;
-            const cardContent = (
-              <>
-                <div className="overflow-hidden aspect-[4/3] relative">
-                  <img
-                    src={PROGRAM_IMAGES[p.slug]}
-                    alt={p.title}
-                    loading="lazy"
-                    width={1280}
-                    height={896}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                  />
-                  {dark && <div className="absolute inset-0 bg-ink/30" />}
-                </div>
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex items-center justify-between mb-5">
-                    <span
-                      className={`text-[10px] uppercase tracking-[0.2em] px-3 py-1 border rounded-full ${
-                        dark ? "border-cream/30 text-cream" : "border-ink/15"
-                      }`}
-                    >
-                      {p.vip ? "VIP" : "Курс"}
-                    </span>
-                    <span className={`text-xs ${dark ? "text-cream/60" : "text-muted-foreground"}`}>{p.duration}</span>
-                  </div>
-                  <h3 className={`text-2xl mb-3 leading-tight ${dark ? "text-cream" : ""}`}>{p.title}</h3>
-                  <p className={`text-sm mb-5 ${dark ? "text-cream/70" : "text-muted-foreground"}`}>{p.tagline}</p>
-                  <ul className="space-y-2 mb-6">
-                    {p.structure.slice(0, p.vip ? 4 : 4).map((x) => (
-                      <li key={x} className={`text-sm flex items-start gap-2 ${dark ? "text-cream/85" : ""}`}>
-                        <Check size={14} className={`shrink-0 mt-1 ${dark ? "text-cream" : "text-primary"}`} />
-                        <span>{x}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className={`text-sm italic mb-5 ${dark ? "text-cream/60" : "text-ink/60"}`}>{p.result}</p>
-                  <div className="mt-auto flex items-center justify-between gap-4">
-                    <span className={`text-xl ${dark ? "text-cream" : "text-ink"}`}>{p.price}</span>
-                    <span className={`inline-flex items-center gap-2 text-sm group-hover:gap-3 transition-all ${dark ? "text-cream" : "text-primary"}`}>
-                      {p.vip ? "Отправить анкету" : "Принять участие"} <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </div>
-              </>
-            );
-            const className = `rounded-sm h-full flex flex-col border overflow-hidden group transition-colors ${
-              dark ? "bg-ink text-cream border-ink hover:border-primary" : "bg-cream border-ink/5 hover:border-primary/40"
-            }`;
-            return (
-              <Reveal key={p.slug} delay={i * 0.08}>
-                <a href={SITE.telegramUrl} target="_blank" rel="noreferrer" className={className}>
-                  {cardContent}
-                </a>
-              </Reveal>
-            );
-          })}
         </div>
       </div>
     </section>

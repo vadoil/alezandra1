@@ -119,55 +119,10 @@ const questions: Question[] = [
 
 const SCORE: Record<"A" | "B" | "V", number> = { A: 10, B: 5, V: 0 };
 
-type Result = {
-  level: string;
-  index: string;
-  title: string;
-  text: string;
-  pitch: string;
-  price: string;
-  cta: string;
-  to: string;
-};
-
-function getResult(score: number): Result {
-  if (score <= 20) {
-    return {
-      level: "Критический уровень",
-      index: "Индекс ниже 40%",
-      title: "Тело в режиме выживания",
-      text: "Энергия сливается в зажимы — отсюда апатия, нехватка ресурса, упадок либидо и доходов. Самостоятельно это уже не вывезти.",
-      pitch:
-        "Это твой SOS-сигнал. Работаем лично, убираем блоки на уровне физики и психики. Ты либо меняешься сейчас, либо привыкаешь жить в этом панцире.",
-      price: "VIP-трансформация — 50 000 ₽",
-      cta: "Записаться на VIP",
-      to: "/program",
-    };
-  }
-  if (score <= 40) {
-    return {
-      level: "Средний уровень",
-      index: "Индекс 40–70%",
-      title: "Ты функционируешь, но ресурс на исходе",
-      text: "Тело уже начало «запоминать» стресс. Зажимы съедают твою привлекательность и доход. Если не изменить паттерны сейчас — через год это станет хронической болезнью.",
-      pitch:
-        "Тебе нужна системная перепрошивка и работа с осанкой. Построим твоё тело заново, пока оно не рассыпалось.",
-      price: "Курс — 6 000 ₽",
-      cta: "Перейти к курсу",
-      to: "/courses",
-    };
-  }
-  return {
-    level: "Лёгкий уровень",
-    index: "Индекс 70–100%",
-    title: "Ты в отличной форме",
-    text: "Тело в порядке — есть лишь микрозажимы от бытового стресса. Можно отточить детали до совершенства «Богини».",
-    pitch:
-      "Тебе не нужна глубокая терапия — просто научись снимать дневное напряжение самостоятельно.",
-    price: "Мастер-класс — 2 000 ₽",
-    cta: "Записаться на мастер-класс",
-    to: "/consultations",
-  };
+function getResult(score: number) {
+  if (score <= 20) return { title: "Начните с бережной практики", text: "Вы часто отмечали скованность или дискомфорт. Перед началом занятий обсудите с Александрой, какие движения вам подходят." };
+  if (score <= 40) return { title: "Уделите внимание привычным движениям", text: "В некоторых положениях вы замечаете напряжение. В описании уроков можно выбрать тему, которую хочется изучить подробнее." };
+  return { title: "Продолжайте исследовать движение", text: "Вы в основном отмечали свободу движений. В Body Frame можно подробнее разобрать дыхание, опору и работу лопаток." };
 }
 
 export function Quiz() {
@@ -304,24 +259,20 @@ export function Quiz() {
                 transition={{ duration: 0.5 }}
                 className="text-center"
               >
-                <p className="eyebrow mb-3">{result.level}</p>
+                <p className="eyebrow mb-3">Ваши ответы</p>
                 <p className="font-display text-5xl md:text-6xl text-primary mb-2">
                   {indexPct}%
                 </p>
                 <p className="text-xs uppercase tracking-[0.28em] text-ink/50 mb-8">
-                  {score} / {maxScore} баллов · {result.index}
+                  {score} / {maxScore} баллов
                 </p>
                 <h3 className="text-3xl md:text-4xl mb-5">{result.title}</h3>
                 <p className="text-muted-foreground mb-6 max-w-xl mx-auto leading-relaxed">
                   {result.text}
                 </p>
-                <p className="text-base italic text-ink/80 mb-8 max-w-xl mx-auto border-l-2 border-primary pl-5 text-left">
-                  {result.pitch}
-                </p>
-                <p className="font-display text-2xl mb-8">{result.price}</p>
                 <div className="flex flex-wrap justify-center gap-3">
-                  <Link to={result.to} className="btn-primary">
-                    {result.cta}
+                  <Link to="/courses" className="btn-primary">
+                    Посмотреть Body Frame
                   </Link>
                   <Link to="/consultations" className="btn-outline">
                     Вводная консультация · 3 000 ₽
