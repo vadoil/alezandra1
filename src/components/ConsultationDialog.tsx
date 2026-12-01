@@ -10,6 +10,7 @@ import {
   DialogFooter,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { SITE } from "@/lib/site-data";
 import { sendLead } from "@/lib/lead";
 
 type Props = {
@@ -60,9 +61,16 @@ export function ConsultationDialog({ trigger }: Props) {
             Вводная консультация
           </DialogTitle>
           <DialogDescription className="text-ink/70">
-            1 час онлайн · 3 000 ₽. Оставьте контакты — я свяжусь и подберу время.
+            1 час онлайн · 3 000 ₽. {import.meta.env.VITE_BOOKING_MODE === "direct"
+              ? "Напишите мне в Telegram, чтобы выбрать время."
+              : "Оставьте контакты — я свяжусь и подберу время."}
           </DialogDescription>
         </DialogHeader>
+        {import.meta.env.VITE_BOOKING_MODE === "direct" ? (
+          <a className="btn-primary justify-center" href={SITE.telegramUrl} target="_blank" rel="noreferrer">
+            Написать Александре в Telegram <ArrowRight size={14} />
+          </a>
+        ) : <>
         <div className="flex flex-col gap-3 mt-2">
           <input
             type="text"
@@ -101,6 +109,7 @@ export function ConsultationDialog({ trigger }: Props) {
             {loading ? <><Loader2 size={14} className="animate-spin" /> Отправляем…</> : <>Отправить заявку <ArrowRight size={14} /></>}
           </button>
         </DialogFooter>
+        </>}
       </DialogContent>
     </Dialog>
   );
