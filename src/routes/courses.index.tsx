@@ -13,7 +13,7 @@ const PROGRAM_IMAGES: Record<string, string> = {
   "spine-reset": programFull,
 };
 
-export const Route = createFileRoute("/courses")({
+export const Route = createFileRoute("/courses/")({
   head: () => ({
     meta: [
       { title: "Курсы | Александра Марченко | построение тела | body frame" },
