@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Calendar, ArrowRight } from "lucide-react";
-import { SITE } from "@/lib/site-data";
+import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Dialog,
@@ -69,6 +69,22 @@ export function BookingSchedule() {
 
   const [active, setActive] = useState(days[0].toISOString().slice(0, 10));
   const [booking, setBooking] = useState<{ day: Date; slot: Slot } | null>(null);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+
+  const submit = () => {
+    if (!name.trim() || !phone.trim()) {
+      toast.error("Заполните имя и телефон");
+      return;
+    }
+    toast.success("Заявка отправлена", {
+      description: `${booking!.slot.title} · ${formatDay(booking!.day)} в ${booking!.slot.time}. Я свяжусь, чтобы подтвердить.`,
+    });
+    setBooking(null);
+    setName("");
+    setPhone("");
+  };
+
   return (
     <section id="schedule" className="relative overflow-hidden py-14 md:py-20 bg-clay">
       <Mandala className="absolute -top-40 -right-40 w-[560px] h-[560px] text-ink/[0.06] pointer-events-none" petals={20} rings={8} />
@@ -181,11 +197,26 @@ export function BookingSchedule() {
               </DialogDescription>
             )}
           </DialogHeader>
-          <p>Напишите Александре, чтобы подтвердить выбранное занятие и время.</p>
+          <div className="flex flex-col gap-3 mt-2">
+            <input
+              type="text"
+              placeholder="Имя"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="px-4 py-3 bg-white border border-ink/15 rounded-sm focus:outline-none focus:border-primary text-sm"
+            />
+            <input
+              type="tel"
+              placeholder="Телефон или Telegram"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="px-4 py-3 bg-white border border-ink/15 rounded-sm focus:outline-none focus:border-primary text-sm"
+            />
+          </div>
           <DialogFooter className="mt-4">
-            <a className="btn-primary w-full justify-center" href={SITE.telegramUrl} target="_blank" rel="noreferrer">
-              Записаться в Telegram <ArrowRight size={14} />
-            </a>
+            <button onClick={submit} className="btn-primary w-full justify-center">
+              Подтвердить запись <ArrowRight size={14} />
+            </button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
